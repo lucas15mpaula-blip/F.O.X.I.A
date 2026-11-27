@@ -16,9 +16,9 @@
 window.FOXIA_SRV='https://foxia-v4.lucas15mpaula.workers.dev';
 /* Mesmo valor do segredo ACCESS_TOKEN na Cloudflare */
 /* Cole abaixo o MESMO valor do secret ACCESS_TOKEN do Cloudflare Worker */
-window.FOXIA_TOKEN='25RdbnrwRFseGgumuG61R7U0RWdiN8PGH94DqD3xxWLXq';
+window.FOXIA_TOKEN='COLE_SEU_ACCESS_TOKEN_AQUI';
 /* Voice ID do ElevenLabs (NÃO é a API key sk_...) */
-window.FOXIA_VOICE_ID='v7LGMCLy1nCzzwfLLm7g';
+window.FOXIA_VOICE_ID='COLE_SEU_VOICE_ID_AQUI';
 window.FOXIA_USE_ELEVEN=true;
 function foxiaIcon(n){try{return new URL(n||'icon-192.png',location.href).href}catch(e){return n||'icon-192.png'}}
 
@@ -71,6 +71,8 @@ h1{margin:0;font-size:18px;letter-spacing:3px;background:linear-gradient(90deg,v
 .m .msg-time{display:block;text-align:right;font-size:11px;opacity:.6;margin-top:6px;line-height:1;color:rgba(255,255,255,.7)}
 .m.k .msg-time{text-align:left;color:rgba(234,242,255,.55)}
 .m.u .msg-time{color:rgba(200,220,255,.7)}
+.ac{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.ac button{min-width:36px;min-height:32px;padding:6px 10px;font-size:14px;opacity:.9}
 /* hora colada no canto estilo WhatsApp */
 .m{padding-bottom:4px}
 .m .msg-meta{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:4px}
@@ -490,7 +492,7 @@ let DB,DOC,sv;
 const save=()=>{sync();M.t=Date.now();window.SV=true;try{ST().setItem('kit',JSON.stringify(M));window.SV=ST().getItem('kit')!=null}catch(e){window.SV=false}clearTimeout(sv);sv=setTimeout(()=>{prune();if(DOC)DOC.set(JSON.parse(JSON.stringify(M))).then(()=>ind('salvo na nuvem')).catch(e=>ind('erro ao salvar na nuvem: '+(e&&e.code||'?')));else ind(window.SV===false?'⚠ o navegador bloqueou o salvamento (aba anônima ou dados desativados)':'salvo neste aparelho')},800)};
 const SK={resumir:'Habilidade: resuma o texto do usuário em tópicos curtos.',escrever:'Habilidade: escreva o texto pedido, pronto para usar.',revisar:'Habilidade: revise e corrija o texto do usuário; mostre a versão final primeiro e depois até 3 mudanças.',plano:'Habilidade: monte um plano de ação em passos curtos, com prioridade.',simples15:'Habilidade: explique como se o usuário tivesse 15 anos — linguagem simples, exemplos do dia a dia, sem jargão.',essencial:'Habilidade: responda só o essencial, no máximo 5 linhas curtas, sem introdução nem enrolação.',lista:'Habilidade: responda em lista numerada ou com marcadores, clara e objetiva.',decidir:'Habilidade: ajude o usuário a decidir — mostre prós e contras e uma recomendação clara no final.'};
 const perfilTxt=()=>{const p=M.perfil||{};return [p.nome&&'chamar de '+p.nome,p.sobre,p.metas&&'objetivos: '+p.metas,p.rotina&&'rotina: '+p.rotina].filter(Boolean).join('; ')||'não informado'};
-function pintar(){$('log').textContent='';if(M.hist.length)M.hist.slice(-20).forEach(m=>add(m.r,m.t,m.ts||Date.now()));else add('k','Olá. Sou a F.O.X.I.A. Fale ou escreva: eu aprendo com nossas conversas.');const p=M.perfil||{};$('p1').value=p.nome||'';$('p2').value=p.sobre||'';$('p3').value=p.metas||'';$('p4').value=p.rotina||'';status()}
+function pintar(){$('log').textContent='';if(M.hist.length)M.hist.slice(-20).forEach(m=>add(m.r,m.t,m.ts));else add('k','Olá. Sou a F.O.X.I.A. Fale ou escreva: eu aprendo com nossas conversas.');const p=M.perfil||{};$('p1').value=p.nome||'';$('p2').value=p.sobre||'';$('p3').value=p.metas||'';$('p4').value=p.rotina||'';status()}
 $('pb').onclick=()=>{$('pf').hidden=false};$('pc').onclick=()=>{$('pf').hidden=true};
 $('ps').onclick=()=>{M.perfil={nome:$('p1').value.trim(),sobre:$('p2').value.trim(),metas:$('p3').value.trim(),rotina:$('p4').value.trim()};save();$('pf').hidden=true};
 /* memória fora do navegador (db), com o navegador como reserva */
@@ -598,13 +600,19 @@ function add(r,t,ts){
   meta.className='msg-meta';
   const time=document.createElement('span');
   time.className='msg-time';
-  const when=ts?Number(ts):Date.now();
-  time.textContent=fmtHora(when);
-  time.title=new Date(when).toLocaleString('pt-BR');
+  const hasTs=ts!=null&&ts!==''&&!isNaN(Number(ts))&&Number(ts)>0;
+  const when=hasTs?Number(ts):null;
+  if(when){
+    time.textContent=fmtHora(when);
+    time.title=new Date(when).toLocaleString('pt-BR');
+  }else{
+    time.textContent='';
+    time.title='horário não registrado';
+  }
   meta.appendChild(time);
   d.appendChild(meta);
   d.dataset.t=raw;
-  d.dataset.ts=String(when);
+  if(when)d.dataset.ts=String(when);
   $('log').append(d);
   $('log').scrollTop=1e9;
   return d;
@@ -776,10 +784,10 @@ const [tier,ins]=MODOS[_modo]||MODOS.padrao;
 if(_dec.ensemble===true)localStorage.setItem('foxia_ensemble_once','1');
 if(_dec.ensemble===false)localStorage.setItem('foxia_ensemble_once','0');
 if(_dec.web===true){try{if($('web'))$('web').checked=true}catch(e){}}
-const out=add('k','…');out.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';document.body.classList.add('think');
+const out=add('k','…',Date.now());out.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';document.body.classList.add('think');
 try{const r=await s(await ctxComMemoria(q)+ins+' '+(SK[$('sk').value]||'')+instrucaoArquivo(q)+'\n\nConversa:\n'+hist(10)+'\nUsuário: '+q+'\nFOXIA:',{modelTier:tier,cache:false,onText:t=>{setMsgEl(out,limpa(t.text));$('log').scrollTop=1e9}});
 const lt=limpa(r.text);setMsgEl(out,lt);out.dataset.t=lt;fx(out,r.text);imagens(out,r.text);M.hist.push({r:'u',t:q,ts:Date.now()},{r:'k',t:lt,ts:Date.now()});M.hist=M.hist.slice(-60);M.n++;save();falar(lt);formar(lt);try{acoes(out,M.hist.length-1,'k')}catch(e){}if(M.n%4==0)aprender()}
-catch(e){const msg=String(e&&e.message||e||'');const rate=e.code=='rate_limited'||/rate limit|quota|tpm|exceeded/i.test(msg);out.textContent=rate?'As IAs gratuitas estão no limite agora. Espere cerca de 1 minuto e tente de novo. (Gemini e Groq costumam resetar a cota com o tempo.)':'Não consegui responder agora. Motivo: '+msg}
+catch(e){const msg=String(e&&e.message||e||'');const friendly=msgErroRede(msg);try{const body=out.querySelector('.md-body')||out;setMsgEl(out,friendly);out.dataset.t=friendly}catch(x){out.textContent=friendly}botaoRegenerar(out,q);try{/* garante usuário no hist se ainda não entrou */const last=M.hist[M.hist.length-1];if(!last||last.r!='u'||String(last.t)!==String(q)){M.hist.push({r:'u',t:q,ts:Date.now()});M.hist=M.hist.slice(-60);save()}}catch(x){}}
 document.body.classList.remove('think');busy=false}
 /* memória, padrões e personalidade */
 async function aprender(){try{const s=await window.claude?.use('sample');if(!s)return;
@@ -803,7 +811,7 @@ try{rec.start();$('mic').classList.add('on')}catch(e){rec=null}};
 let busy=false;
 function autoGrow(){const el=$('q');el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px'}
 $('q').addEventListener('input',autoGrow);
-function enviar(){const q=$('q').value.trim();if(!q||busy)return;$('q').value='';autoGrow();if(rec)rec.stop();add('u',q);resp(q)}
+function enviar(){const q=$('q').value.trim();if(!q||busy)return;$('q').value='';autoGrow();if(rec)rec.stop();add('u',q,Date.now());resp(q)}
 $('go').onclick=enviar;
 $('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enviar()}};
 $('fg').onclick=()=>{const b=$('fg');if(b.dataset.c){M={fatos:[],padroes:[],persona:P0,hist:[],n:0,perfil:M.perfil};save();pintar();delete b.dataset.c;b.textContent='🗑️'}else{b.dataset.c=1;b.textContent='Apagar tudo?'}};
@@ -812,7 +820,7 @@ addEventListener('resize',fit);fit();status();loop();word('FOXIA');
 var IND='';let PQ=[],AX=[],VZ=null;
 function ind(t){IND=t;status()}
 function C(){M.chats=M.chats||[];M.cur=M.cur||'c0';let c=M.chats.find(x=>x.id==M.cur);if(!c){c={id:M.cur,title:'Novo chat',h:[]};M.chats.push(c)}return c}
-function sync(){const c=C(),h=M.hist||[];c.h=h.slice(-30).map(m=>({r:m.r,t:String(m.t).slice(0,1500)}));const u=h.find(m=>m.r=='u');c.title=u?String(u.t).slice(0,28):'Novo chat';c.tm=Date.now()}
+function sync(){const c=C(),h=M.hist||[];c.h=h.slice(-30).map(m=>({r:m.r,t:String(m.t).slice(0,1500),ts:m.ts||undefined}));const u=h.findLast?h.findLast(m=>m.r=='u'):[...h].reverse().find(m=>m.r=='u');c.title=u?String(u.t).slice(0,28):'Novo chat';c.tm=Date.now()}
 function prune(){while(JSON.stringify(M).length>190000&&M.chats.length>1){const i=M.chats.findIndex(x=>x.id!=M.cur);if(i<0)break;M.chats.splice(i,1)}}
 /* vários chats */
 function abrir(id){sync();const c=M.chats.find(x=>x.id==id);if(!c)return;M.cur=id;M.hist=c.h.slice();save();pintar();$('cp').hidden=true}
@@ -1529,7 +1537,7 @@ const [tier,ins]=MODOS[_modo]||MODOS.padrao;
 if(_dec.ensemble===true)localStorage.setItem('foxia_ensemble_once','1');
 if(_dec.ensemble===false)localStorage.setItem('foxia_ensemble_once','0');
 if(_dec.web===true){try{if($('web'))$('web').checked=true}catch(e){}}
-const out=add('k','…');out.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';document.body.classList.add('think');
+const out=add('k','…',Date.now());out.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';document.body.classList.add('think');
 try{let imgs=[],ca='';for(const x of a){if(x.img)imgs.push(x.img);else ca+='\n[Arquivo: '+x.n+']\n'+x.tx+'\n[Fim do arquivo]\n'}
 ca+=await sites(q);ca+=await webAuto(q,out);try{const pos=await minhaLocalizacao();if(pos)ca+='\n[Localização aproximada do usuário: '+pos.lat.toFixed(4)+','+pos.lon.toFixed(4)+']\n'}catch(e){}
 if(/\bcanva\b|design no canva|crie (um )?design|fa[cç]a (um )?design|gere (um )?design/i.test(q)){
@@ -1574,7 +1582,7 @@ const lt=limpa(r.text);setMsgEl(out,lt);out.dataset.t=lt;fx(out,r.text);cartoes(
 M.hist.push({r:'u',t:q+(a.length?' [anexos: '+a.map(x=>x.n).join(', ')+']':''),ts:Date.now()},{r:'k',t:lt,ts:Date.now()});M.hist=M.hist.slice(-60);M.n++;if(document.hidden)notificar('F.O.X.I.A',String(lt).replace(/\s+/g,' ').slice(0,120),'foxia-reply');if(/lembr|guard[ae]|anot[ae]|memoriz/i.test(q)){const f='Pedido do usuário para lembrar: '+q.slice(0,200);if(!M.fatos.includes(f))M.fatos.push(f);M.fatos=M.fatos.slice(-40)}save();falar(lt);formar(lt);out.dataset.t=lt;document.querySelectorAll('.ac button[title="Refazer"]').forEach(x=>x.remove());{const n=M.hist.length;acoes(out,n-1,'k');const pv=out.previousElementSibling;if(pv&&pv.classList.contains('u'))acoes(pv,n-2,'u')}
 aprender();
 if(/https?:\/\//.test(q)||escolher(q)=='expert')pedir(out,q)}
-catch(e){const msg=String(e&&e.message||e||'');const rate=e.code=='rate_limited'||/rate limit|quota|tpm|exceeded/i.test(msg);out.textContent=rate?'As IAs gratuitas estão no limite agora. Espere cerca de 1 minuto e tente de novo. (Gemini e Groq costumam resetar a cota com o tempo.)':'Não consegui responder agora. Motivo: '+msg}
+catch(e){const msg=String(e&&e.message||e||'');const friendly=msgErroRede(msg);try{const body=out.querySelector('.md-body')||out;setMsgEl(out,friendly);out.dataset.t=friendly}catch(x){out.textContent=friendly}botaoRegenerar(out,q);try{/* garante usuário no hist se ainda não entrou */const last=M.hist[M.hist.length-1];if(!last||last.r!='u'||String(last.t)!==String(q)){M.hist.push({r:'u',t:q,ts:Date.now()});M.hist=M.hist.slice(-60);save()}}catch(x){}}
 document.body.classList.remove('think');busy=false;if(localStorage.getItem('foxia_wake')==='1')setTimeout(()=>{try{wakeStart()}catch(e){}},600)}
 function outras(){const r=[];(M.chats||[]).filter(c=>c.id!=M.cur).sort((a,b)=>(b.tm||0)-(a.tm||0)).slice(0,4).forEach(c=>c.h.filter(m=>m.r=='u').slice(-3).forEach(m=>r.push(String(m.t).slice(0,160))));return r.length?r.join(' | '):'nenhum'}
 async function aprender(){try{const s=await window.claude?.use('sample');if(!s)return;
@@ -1622,6 +1630,41 @@ $('mic').onclick=()=>{if(!SR){add('k','Este navegador não tem reconhecimento de
 function dizer(t){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();(t.replace(/[*#`_]/g,'').match(/[^.!?\n]+[.!?\n]*/g)||[]).slice(0,12).forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='pt-BR';if(VZ)u.voice=VZ;speechSynthesis.speak(u)})}catch(e){ind('voz indisponível neste navegador')}}
 function falar(t){if($('tts').checked)dizer(t)}
 const SEMANEXO=t=>t.replace(/\s*\[anexos:[^\]]*\]$/,'');
+
+function msgErroRede(msg){
+  const m=String(msg||'');
+  if(/failed to fetch|networkerror|load failed|network request failed|err_internet|err_connection|err_name_not_resolved|err_timed_out|the network connection was lost/i.test(m))
+    return 'Não foi possível se comunicar com os servidores. Verifique a internet e toque em ↻ para tentar de novo.';
+  if(/rate limit|quota|tpm|exceeded/i.test(m))
+    return 'As IAs gratuitas estão no limite agora. Espere cerca de 1 minuto e toque em ↻ para tentar de novo.';
+  if(/sem_chave|sem chave/i.test(m))
+    return 'Nenhuma chave de IA configurada. Abra ⚙ e confira o Worker / as chaves.';
+  return 'Não consegui responder agora. Motivo: '+m.slice(0,180);
+}
+function botaoRegenerar(out,q){
+  try{
+    if(!out)return;
+    out.dataset.t=String(out.dataset.t||'');
+    out.dataset.retry=String(q||'');
+    let a=out.querySelector('.ac');
+    if(!a){a=document.createElement('div');a.className='ac';out.appendChild(a)}
+    if(a.querySelector('button[title="Refazer"]'))return;
+    const b=document.createElement('button');
+    b.type='button';
+    b.title='Refazer';
+    b.textContent='↻';
+    b.onclick=()=>{
+      if(busy)return;
+      const pergunta=out.dataset.retry||q;
+      if(!pergunta)return;
+      /* remove bolha de erro e reenvia */
+      try{out.remove()}catch(e){}
+      resp(pergunta);
+    };
+    a.appendChild(b);
+  }catch(e){}
+}
+
 function acoes(d,i,r){
   if(d.querySelector('.ac'))return;
   const a=document.createElement('div');a.className='ac';
@@ -1655,13 +1698,13 @@ function acoes(d,i,r){
       add('u','Corrigir texto');
       resp(pedido);
     });
-    if(i==M.hist.length-1)mk('↻','Refazer',refazer);
+    mk('↻','Refazer',()=>{if(i==M.hist.length-1)refazer();else{const m=M.hist[i];const u=M.hist[i-1];if(!u||u.r!='u')return;if(busy)return;M.hist=M.hist.slice(0,i-1);save();pintar();add('u',u.t,u.ts);resp(SEMANEXO(u.t))}});
   }
   d.append(a);
 }
 function editar(i){if(busy)return;const m=M.hist[i];if(!m)return;M.hist=M.hist.slice(0,i);save();pintar();$('q').value=SEMANEXO(m.t);$('q').focus()}
-function refazer(){if(busy)return;const h=M.hist;if(h.length<2||h[h.length-1].r!='k')return;const u=h[h.length-2];M.hist=h.slice(0,-2);save();pintar();add('u',u.t);resp(SEMANEXO(u.t))}
-function pintar(){$('log').textContent='';const h=M.hist||[];if(h.length){const o=Math.max(0,h.length-20);h.slice(o).forEach((m,k)=>{const d=add(m.r,m.t,m.ts||Date.now());d.dataset.t=m.t;acoes(d,o+k,m.r)})}else add('k','Olá. Sou a F.O.X.I.A. Fale ou escreva: eu aprendo com nossas conversas.');const p=M.perfil||{};$('p1').value=p.nome||'';$('p2').value=p.sobre||'';$('p3').value=p.metas||'';$('p4').value=p.rotina||'';status()}
+function refazer(){if(busy)return;const h=M.hist;if(h.length<2||h[h.length-1].r!='k')return;const u=h[h.length-2];M.hist=h.slice(0,-2);save();pintar();add('u',u.t,u.ts||Date.now());resp(SEMANEXO(u.t))}
+function pintar(){$('log').textContent='';const h=M.hist||[];if(h.length){const o=Math.max(0,h.length-20);h.slice(o).forEach((m,k)=>{const d=add(m.r,m.t,m.ts);d.dataset.t=m.t;acoes(d,o+k,m.r)})}else add('k','Olá. Sou a F.O.X.I.A. Fale ou escreva: eu aprendo com nossas conversas.');const p=M.perfil||{};$('p1').value=p.nome||'';$('p2').value=p.sobre||'';$('p3').value=p.metas||'';$('p4').value=p.rotina||'';status()}
 async function sites(q){const us=(q.match(/https?:\/\/[^\s)]+/g)||[]).slice(0,3);let r='';for(const u of us){try{r+='\n[Conteúdo do site '+u+']\n'+(await lerSite(u)).slice(0,8000)+'\n[Fim do site]\n'}catch(e){r+='\n[Não consegui abrir '+u+': '+e.message+']\n'}}return r}
 /* microfone: grava e transcreve com o Whisper do Groq; sem chave do Groq, usa o reconhecimento do Chrome */
 let MR=null,CH=[];
