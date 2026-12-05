@@ -16,9 +16,9 @@
 window.FOXIA_SRV='https://foxia-v4.lucas15mpaula.workers.dev';
 /* Mesmo valor do segredo ACCESS_TOKEN na Cloudflare */
 /* Cole abaixo o MESMO valor do secret ACCESS_TOKEN do Cloudflare Worker */
-window.FOXIA_TOKEN='25RdbnrwRFseGgumuG61R7U0RWdiN8PGH94DqD3xxWLXq';
+window.FOXIA_TOKEN='COLE_SEU_ACCESS_TOKEN_AQUI';
 /* Voice ID do ElevenLabs (NÃO é a API key sk_...) */
-window.FOXIA_VOICE_ID='v7LGMCLy1nCzzwfLLm7g';
+window.FOXIA_VOICE_ID='COLE_SEU_VOICE_ID_AQUI';
 window.FOXIA_USE_ELEVEN=true;
 function foxiaIcon(n){try{return new URL(n||'icon-192.png',location.href).href}catch(e){return n||'icon-192.png'}}
 
@@ -157,7 +157,13 @@ label{font-size:13px;display:flex;align-items:center;gap:4px}
 <div id="kp" hidden><h2>Servidor e IAs</h2><p class="fl">Token e servidor já estão no código. Aqui você só mexe se quiser chaves extras neste aparelho.</p><details><summary class="fl" style="cursor:pointer">Avançado: chaves minhas neste aparelho</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><input id="ck" type="password" placeholder="Chave do Claude (Anthropic)"><input id="ok" type="password" placeholder="Chave do ChatGPT (OpenAI)"><input id="gk" type="password" placeholder="Chave(s) Gemini — várias separadas por vírgula"><input id="qk" type="password" placeholder="Chave do Groq (gratuita)"><input id="tk" type="password" placeholder="Chave Together.ai (pago)"><input id="tm" placeholder="Modelo Together"><input id="rk" type="password" placeholder="Chave OpenRouter (tem modelos free)"><input id="rm" placeholder="Modelos de TEXTO OpenRouter (...:free, vários com vírgula)"><p class="fl" style="opacity:.75;font-size:12px">Imagens (texto→imagem): no Worker use a secret <b>OPENROUTER_IMAGE_MODELS</b> com IDs como <code>recraft/recraft-v4.1-flash-v2:free</code> (separados por vírgula). A mesma OPENROUTER_KEY serve.</p><input id="cm" placeholder="Modelo Claude (claude-sonnet-5-5)"><input id="om" placeholder="Modelo ChatGPT (gpt-5-mini)"><input id="qm" placeholder="Modelo Groq (llama-3.3-70b-versatile)"><select id="kpref"><option value="auto">Cérebro: automático</option><option value="c">Claude</option><option value="o">ChatGPT</option><option value="g">Gemini</option><option value="q">Groq</option><option value="t">Together</option><option value="r">OpenRouter</option></select></div></details>
 <input id="svu" type="hidden"><input id="svt" type="hidden"><input id="gm" type="hidden" value="gemini-3.8-flash">
 <div class="row" style="padding:0"><button id="ks">Salvar</button><button id="bkall">Backup completo (1 toque)</button><button id="ki">Importar backup</button><button id="kc" class="x" aria-label="Fechar">✕</button></div><input type="file" id="kf" hidden accept=".json"></div>
-<div id="mp" hidden><h2>Memória</h2><p class="fl">Fatos estáveis ficam guardados. Temporários somem em ~7 dias. Diga “esquece X” no chat para apagar.</p><div class="fl">Estáveis</div><div id="ml"></div><div class="fl">Temporários</div><div id="mlt"></div><input id="mn" placeholder="Adicionar um fato (ex.: Meu nome é…)"><div class="row" style="padding:0"><button id="ma">Adicionar</button><button id="mw">Limpar toda a memória</button><button id="mc" class="x" aria-label="Fechar">✕</button></div></div>
+<div id="mp" hidden><h2>Memória</h2><p class="fl">Separe por tipo. Diga “esquece X” no chat para apagar. Temporários somem em ~7 dias.</p>
+<label class="fl">Categoria</label>
+<select id="mcat"><option value="pessoal">Pessoal</option><option value="treino">Treino</option><option value="estudo">Estudo</option><option value="geral">Geral</option></select>
+<div class="fl">Fatos desta categoria</div><div id="ml"></div>
+<div class="fl">Temporários</div><div id="mlt"></div>
+<input id="mn" placeholder="Adicionar um fato…">
+<div class="row" style="padding:0"><button id="ma">Adicionar</button><button id="mw">Limpar categoria</button><button id="mc" class="x" aria-label="Fechar">✕</button></div></div>
 <div id="ac" hidden><h2>F.O.X.I.A</h2><p class="fl">Crie uma conta para guardar suas chaves e memória protegidas por senha <b>neste aparelho</b>. Se esquecer a senha, não há como recuperar os dados.</p><input id="au" placeholder="Usuário" autocapitalize="none" autocomplete="off"><input id="ap" type="password" placeholder="Senha"><div class="fl" id="am"></div><div class="row" style="padding:0"><button id="ai">Entrar</button><button id="an">Criar conta</button></div><button id="ag">Continuar sem conta</button><button id="ii">Importar conta (arquivo)</button><input type="file" id="if" hidden accept=".json"><button id="rg">Restaurar do Google</button></div>
 <div id="log"></div>
 <div class="bar"><select id="sk" aria-label="Habilidade"><option value="">Hab</option><option value="resumir">Resumir</option><option value="escrever">Escrever</option><option value="revisar">Revisar</option><option value="plano">Plano de ação</option><option value="simples15">Como se eu tivesse 15 anos</option><option value="essencial">Só o essencial (5 linhas)</option><option value="lista">Em lista</option><option value="decidir">Me ajude a decidir</option></select><button id="fg" aria-label="Apagar este chat">🗑️</button><button id="rb">Pesquisas</button></div>
@@ -165,7 +171,7 @@ label{font-size:13px;display:flex;align-items:center;gap:4px}
 <div id="offb" class="bar" style="display:none;background:#3a2008;border-top:1px solid #a65;font-size:13px">📡 Sem internet — você pode ler chats e memória; respostas da IA voltam com a rede.</div>
 <div id="gp" hidden><h2>Configurações</h2>
 <button id="pb">Perfil</button><button id="mv">Memória: o que ela sabe</button><button id="kb">IAs e chaves</button>
-<span class="fl">Modo de pesquisa</span><select id="mode" aria-label="Modo de pesquisa"><option value="auto" selected>Automático</option><option value="simples">Simples</option><option value="padrao">Padrão</option><option value="expert">Expert</option></select>
+<span class="fl">Modo da FOXIA</span><select id="mode" aria-label="Modo da FOXIA"><option value="auto" selected>Automático</option><option value="simples">Simples</option><option value="padrao">Padrão</option><option value="expert">Expert</option><option value="treino">💪 Treino</option><option value="estudo">📚 Estudo</option><option value="pessoal">🏠 Pessoal</option></select>
 <span class="fl">Mensagens próprias</span><select id="auto" aria-label="Mensagens próprias"><option value="0">Desligadas</option><option value="6">Ocasional</option><option value="2">Frequente</option></select>
 <span class="fl">Voz da IA</span><select id="vz"><option value="">Voz do celular (grátis)</option><option value="eleven">ElevenLabs (mais natural)</option></select><select id="vzc"><option value="">Voz do celular: automática</option></select><input id="vid" type="hidden">
 <label class="fl" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="tts">Ler as respostas em voz alta automaticamente</label>
@@ -497,6 +503,29 @@ $('pb').onclick=()=>{$('pf').hidden=false};$('pc').onclick=()=>{$('pf').hidden=t
 $('ps').onclick=()=>{M.perfil={nome:$('p1').value.trim(),sobre:$('p2').value.trim(),metas:$('p3').value.trim(),rotina:$('p4').value.trim()};save();$('pf').hidden=true};
 /* memória fora do navegador (db), com o navegador como reserva */
 (async()=>{try{DB=await claude.use('db');const u=await claude.use('user');if(!DB||!u)return;const id=await u.id();if(!id)return;DOC=DB.doc('data/users/'+id+'/mem');carregarPesq();const s=await DOC.get();if(s.exists){const r=JSON.parse(JSON.stringify(s.data()));if((r.t||0)>(M.t||0)){M=r;try{ST().setItem('kit',JSON.stringify(M))}catch(e){}pintar()}}else if(M.t){DOC.set(JSON.parse(JSON.stringify(M))).catch(()=>{})}}catch(e){}})();
+
+function memCats(){
+  if(!M.mem||typeof M.mem!=='object')M.mem={pessoal:[],treino:[],estudo:[],geral:[]};
+  for(const k of ['pessoal','treino','estudo','geral'])if(!Array.isArray(M.mem[k]))M.mem[k]=[];
+  /* migra fatos antigos para geral uma vez */
+  if(Array.isArray(M.fatos)&&M.fatos.length&&!(M._memMig)){
+    M.mem.geral=[...new Set([...(M.mem.geral||[]),...M.fatos.map(String)])].slice(-40);
+    M._memMig=1;
+  }
+  return M.mem;
+}
+function fatosAtivos(){
+  const c=memCats();
+  const modo=($('mode')&&$('mode').value)||'auto';
+  let keys=['pessoal','treino','estudo','geral'];
+  if(modo==='treino')keys=['treino','pessoal','geral'];
+  else if(modo==='estudo')keys=['estudo','pessoal','geral'];
+  else if(modo==='pessoal')keys=['pessoal','geral'];
+  const out=[];
+  keys.forEach(k=>(c[k]||[]).forEach(f=>{if(f&&!out.includes(f))out.push(f)}));
+  return out.slice(-40);
+}
+
 const status=()=>{$('st').textContent='memória: '+M.fatos.length+' fatos · '+M.padroes.length+' padrões'+(typeof IND=='string'&&IND?' · '+IND:'')};
 
 function escHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -600,27 +629,53 @@ function add(r,t,ts){
   meta.className='msg-meta';
   const time=document.createElement('span');
   time.className='msg-time';
-  const hasTs=ts!=null&&ts!==''&&!isNaN(Number(ts))&&Number(ts)>0;
-  const when=hasTs?Number(ts):null;
-  if(when){
-    time.textContent=fmtHora(when);
-    time.title=new Date(when).toLocaleString('pt-BR');
-  }else{
-    time.textContent='';
-    time.title='horário não registrado';
-  }
+  /* sempre mostra horário: usa ts salvo ou agora */
+  const when=(ts!=null&&ts!==''&&!isNaN(Number(ts))&&Number(ts)>0)?Number(ts):Date.now();
+  time.textContent=fmtHora(when);
+  time.title=new Date(when).toLocaleString('pt-BR');
   meta.appendChild(time);
   d.appendChild(meta);
   d.dataset.t=raw;
-  if(when)d.dataset.ts=String(when);
+  d.dataset.ts=String(when);
   $('log').append(d);
   $('log').scrollTop=1e9;
   return d;
 }
+function ensureMsgTime(el){
+  if(!el||!el.classList||!el.classList.contains('m'))return;
+  let meta=el.querySelector('.msg-meta');
+  if(!meta){meta=document.createElement('div');meta.className='msg-meta';el.appendChild(meta)}
+  let time=meta.querySelector('.msg-time');
+  if(!time){time=document.createElement('span');time.className='msg-time';meta.appendChild(time)}
+  const ts=el.dataset.ts?Number(el.dataset.ts):null;
+  if(ts&&!isNaN(ts)&&ts>0){
+    time.textContent=fmtHora(ts);
+    time.title=new Date(ts).toLocaleString('pt-BR');
+  }else if(!time.textContent){
+    /* bolha nova sem ts salvo: usa agora e grava */
+    const now=Date.now();
+    el.dataset.ts=String(now);
+    time.textContent=fmtHora(now);
+    time.title=new Date(now).toLocaleString('pt-BR');
+  }
+}
 function setMsgEl(el,text){
-  /* setMsg em bubble antiga (só texto) ou no .md-body */
-  const target=el.querySelector&&el.querySelector('.md-body')?el.querySelector('.md-body'):el;
+  if(!el)return;
+  /* se alguém fez out.innerHTML=..., recria estrutura */
+  let body=el.querySelector&&el.querySelector('.md-body');
+  if(!body&&el.classList&&el.classList.contains('m')){
+    const rawHtml=el.innerHTML;
+    el.innerHTML='';
+    body=document.createElement('div');
+    body.className='md-body';
+    el.appendChild(body);
+    if(rawHtml&&!/md-body/.test(rawHtml)&&text==null){
+      /* keep dots if no text yet */
+    }
+  }
+  const target=body||el;
   setMsg(target,text);
+  ensureMsgTime(el);
 }
 /* partículas que formam palavras */
 const cv=$('fx'),cx=cv.getContext('2d');let Pt=[],T=[];
@@ -659,6 +714,9 @@ const MODOS={
 simples:['quick','Responda de forma clara e útil. Pode usar até 6 frases. Inclua o essencial e um exemplo curto se ajudar.'],
 padrao:['default','Responda de forma completa, útil e bem organizada. Não faça o mínimo: explique o contexto, detalhes importantes, exemplos práticos, dicas e, quando fizer sentido, passos numerados. Prefira conteúdo rico (vários parágrafos ou listas) em vez de respostas curtíssimas. Se o usuário pedir arquivo/PDF/resumo, entregue material substancial, não só 3 linhas.'],
 expert:['complex','Seja especialista e detalhado: análise profunda, vários ângulos, limitações, exemplos e estrutura clara. Se pedir arquivo, faça conteúdo denso e bem organizado. Baseie-se na web quando houver resultados e cite fontes.'],
+treino:['default','MODO TREINO: foque em exercícios, séries, carga, técnica, progressão e segurança. Estruture treinos em listas claras (A/B/C, séries × reps). Corrija forma, sugira alternativas e respeite limites do usuário se ele disser lesão ou equipamento disponível. Não invente capacidades médicas; em dor aguda, oriente procurar profissional.'],
+estudo:['complex','MODO ESTUDO: aprofunde o tema como material de estudo. Use seções com títulos, explicações com exemplos, analogias, resumo final e perguntas para fixar. Se pedir PDF/apostila, entregue conteúdo denso. Priorize clareza didática e precisão.'],
+pessoal:['default','MODO PESSOAL: tom próximo e prático para rotina, organização, decisões do dia a dia e preferências do usuário. Use a memória pessoal quando houver. Seja direto e útil, sem formalidade excessiva.'],
 };
 function escolher(q){const m=$('mode').value;if(m!='auto')return m;
 if(typeof pedidoLongo==='function'&&pedidoLongo(q))return 'expert';
@@ -770,7 +828,7 @@ async function ctxComMemoria(q){
   return base;
 }
 
-const ctx=()=>'Você é F.O.X.I.A, uma IA-raposa futurista. Fale português do Brasil. Você TEM memória permanente: o aplicativo salva automaticamente o que o usuário conta e mostra a você abaixo, em "O que você sabe do usuário", a cada conversa. Nunca diga que não consegue guardar ou lembrar informações; quando o usuário pedir para lembrar algo, confirme que guardou. Se algo não estiver na memória, diga que ainda não sabe e pergunte. Regras de formatação: use títulos com # e ## (não espalhe ** no meio do texto). Tabelas só em formato markdown de pipes com cabeçalho. Listas com - . Evite asteriscos soltos. Regras: priorize QUALIDADE e completude, não velocidade nem respostas curtas. Dê UMA única resposta completa e útil, sem repetir o que já disse. Quando o pedido for educativo, lista, PDF ou arquivo, desenvolva com profundidade (parágrafos, fatos, contexto), nunca só um resumo mínimo. Antes de indicar algo (anime, filme, música, produto, curso), se não souber o gosto do usuário, faça só UMA pergunta curta sobre preferências e indique depois que ele responder; nunca presuma gosto nem sugira conteúdo pesado sem saber. Personalidade atual: '+M.persona+projTxt()+'\nComportamento definido pelo usuário (siga sempre; tem prioridade sobre a personalidade): '+(M.comp||'nenhum')+'\nPerfil informado pelo usuário: '+perfilTxt()+'\nTrechos recentes de outras conversas do usuário: '+outras()+'\nO que você sabe do usuário: '+(M.fatos.join('; ')||'ainda nada')+'\nPadrões observados: '+(M.padroes.join('; ')||'nenhum')+'\n';
+const ctx=()=>'Você é F.O.X.I.A, uma IA-raposa futurista. Fale português do Brasil. Você TEM memória permanente: o aplicativo salva automaticamente o que o usuário conta e mostra a você abaixo, em "O que você sabe do usuário", a cada conversa. Nunca diga que não consegue guardar ou lembrar informações; quando o usuário pedir para lembrar algo, confirme que guardou. Se algo não estiver na memória, diga que ainda não sabe e pergunte. Regras de formatação: use títulos com # e ## (não espalhe ** no meio do texto). Tabelas só em formato markdown de pipes com cabeçalho. Listas com - . Evite asteriscos soltos. Regras: priorize QUALIDADE e completude, não velocidade nem respostas curtas. Dê UMA única resposta completa e útil, sem repetir o que já disse. Quando o pedido for educativo, lista, PDF ou arquivo, desenvolva com profundidade (parágrafos, fatos, contexto), nunca só um resumo mínimo. Antes de indicar algo (anime, filme, música, produto, curso), se não souber o gosto do usuário, faça só UMA pergunta curta sobre preferências e indique depois que ele responder; nunca presuma gosto nem sugira conteúdo pesado sem saber. Personalidade atual: '+M.persona+projTxt()+'\nComportamento definido pelo usuário (siga sempre; tem prioridade sobre a personalidade): '+(M.comp||'nenhum')+'\nPerfil informado pelo usuário: '+perfilTxt()+'\nTrechos recentes de outras conversas do usuário: '+outras()+'\nO que você sabe do usuário: '+(fatosAtivos().join('; ')||'ainda nada')+'\nPadrões observados: '+(M.padroes.join('; ')||'nenhum')+'\n';
 const hist=n=>M.hist.slice(-n).map(m=>(m.r=='u'?'Usuário: ':'FOXIA: ')+m.t).join('\n');
 async function resp(q){
 const s=await window.claude?.use('sample');
@@ -784,7 +842,7 @@ const [tier,ins]=MODOS[_modo]||MODOS.padrao;
 if(_dec.ensemble===true)localStorage.setItem('foxia_ensemble_once','1');
 if(_dec.ensemble===false)localStorage.setItem('foxia_ensemble_once','0');
 if(_dec.web===true){try{if($('web'))$('web').checked=true}catch(e){}}
-const out=add('k','…',Date.now());out.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';document.body.classList.add('think');
+const out=add('k','…',Date.now());{const b=out.querySelector('.md-body')||out;b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';ensureMsgTime(out)}document.body.classList.add('think');
 try{const r=await s(await ctxComMemoria(q)+ins+' '+(SK[$('sk').value]||'')+instrucaoArquivo(q)+'\n\nConversa:\n'+hist(10)+'\nUsuário: '+q+'\nFOXIA:',{modelTier:tier,cache:false,onText:t=>{setMsgEl(out,limpa(t.text));$('log').scrollTop=1e9}});
 const lt=limpa(r.text);setMsgEl(out,lt);out.dataset.t=lt;fx(out,r.text);imagens(out,r.text);M.hist.push({r:'u',t:q,ts:Date.now()},{r:'k',t:lt,ts:Date.now()});M.hist=M.hist.slice(-60);M.n++;save();falar(lt);formar(lt);try{acoes(out,M.hist.length-1,'k')}catch(e){}if(M.n%4==0)aprender()}
 catch(e){const msg=String(e&&e.message||e||'');const friendly=msgErroRede(msg);try{const body=out.querySelector('.md-body')||out;setMsgEl(out,friendly);out.dataset.t=friendly}catch(x){out.textContent=friendly}botaoRegenerar(out,q);try{/* garante usuário no hist se ainda não entrou */const last=M.hist[M.hist.length-1];if(!last||last.r!='u'||String(last.t)!==String(q)){M.hist.push({r:'u',t:q,ts:Date.now()});M.hist=M.hist.slice(-60);save()}}catch(x){}}
@@ -1537,7 +1595,7 @@ const [tier,ins]=MODOS[_modo]||MODOS.padrao;
 if(_dec.ensemble===true)localStorage.setItem('foxia_ensemble_once','1');
 if(_dec.ensemble===false)localStorage.setItem('foxia_ensemble_once','0');
 if(_dec.web===true){try{if($('web'))$('web').checked=true}catch(e){}}
-const out=add('k','…',Date.now());out.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';document.body.classList.add('think');
+const out=add('k','…',Date.now());{const b=out.querySelector('.md-body')||out;b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';ensureMsgTime(out)}document.body.classList.add('think');
 try{let imgs=[],ca='';for(const x of a){if(x.img)imgs.push(x.img);else ca+='\n[Arquivo: '+x.n+']\n'+x.tx+'\n[Fim do arquivo]\n'}
 ca+=await sites(q);ca+=await webAuto(q,out);try{const pos=await minhaLocalizacao();if(pos)ca+='\n[Localização aproximada do usuário: '+pos.lat.toFixed(4)+','+pos.lon.toFixed(4)+']\n'}catch(e){}
 if(/\bcanva\b|design no canva|crie (um )?design|fa[cç]a (um )?design|gere (um )?design/i.test(q)){
@@ -1598,12 +1656,30 @@ pintar();
 <script>pedir=()=>{};try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function pruneTemp(){const now=Date.now();M.temp=(M.temp||[]).filter(x=>x&&x.t&&(now-(x.at||0))<7*24*3600*1000)}
 function memv(){
-  pruneTemp();
-  const l=$('ml');l.textContent='';
-  if(!(M.fatos&&M.fatos.length)){const e=document.createElement('div');e.className='fl';e.textContent='Nenhum fato estável ainda.';l.append(e)}
-  (M.fatos||[]).forEach((f,i)=>{const r=document.createElement('div');r.className='row';r.style.padding='0';const t=document.createElement('span');t.style.flex='1';t.textContent=f;const d=document.createElement('button');d.textContent='✕';d.title='Esquecer';d.onclick=()=>{M.fatos.splice(i,1);save();memv();status()};r.append(t,d);l.append(r)});
-  const lt=$('mlt');if(lt){lt.textContent='';const tmp=M.temp||[];if(!tmp.length){const e=document.createElement('div');e.className='fl';e.textContent='Nada temporário.';lt.append(e)}
-  tmp.forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.style.padding='0';const t=document.createElement('span');t.style.flex='1';t.textContent=x.t;const d=document.createElement('button');d.textContent='✕';d.onclick=()=>{M.temp.splice(i,1);save();memv()};r.append(t,d);lt.append(r)})}
+  try{pruneTemp()}catch(e){}
+  const l=$('ml');if(!l)return;l.textContent='';
+  const cat=($('mcat')&&$('mcat').value)||'geral';
+  memCats();
+  const list=M.mem[cat]||[];
+  if(!list.length){const e=document.createElement('div');e.className='fl';e.textContent='Nenhum fato nesta categoria.';l.append(e)}
+  list.forEach((f,i)=>{
+    const r=document.createElement('div');r.className='row';r.style.padding='0';
+    const sp=document.createElement('span');sp.style.flex='1';sp.textContent=f;
+    const d=document.createElement('button');d.textContent='✕';d.title='Esquecer';
+    d.onclick=()=>{M.mem[cat].splice(i,1);M.fatos=fatosAtivos();save();memv();status()};
+    r.append(sp,d);l.append(r);
+  });
+  const lt=$('mlt');
+  if(lt){
+    lt.textContent='';
+    const tmp=(M.temp||[]);
+    if(!tmp.length){const e=document.createElement('div');e.className='fl';e.textContent='Nenhum temporário.';lt.append(e)}
+    else tmp.forEach((f,i)=>{
+      const r=document.createElement('div');r.className='row';r.style.padding='0';
+      const sp=document.createElement('span');sp.style.flex='1';sp.textContent=typeof f==='string'?f:(f.t||'');
+      r.append(sp);lt.append(r);
+    });
+  }
 }
 function esquecerFato(texto){
   const q=String(texto||'').toLowerCase();
@@ -1613,12 +1689,13 @@ function esquecerFato(texto){
   save();return before-(M.fatos||[]).length;
 }
 $('mv').onclick=()=>{memv();$('mp').hidden=false};$('mc').onclick=()=>{$('mp').hidden=true};
-$('ma').onclick=()=>{const v=$('mn').value.trim();if(v){M.fatos.push(v.slice(0,200));M.fatos=M.fatos.slice(-40);save();$('mn').value='';memv();status()}};
+if($('mcat'))$('mcat').onchange=()=>memv();
+$('ma').onclick=()=>{const v=$('mn').value.trim();if(!v)return;const cat=($('mcat')&&$('mcat').value)||'geral';memCats();M.mem[cat]=[...(M.mem[cat]||[]),v].slice(-40);M.fatos=fatosAtivos();save();$('mn').value='';memv();status()};
 $('fg').onclick=()=>{const b=$('fg');
 if(!M.hist.length){ind('este chat já está vazio');return}
 if(b.dataset.c){clearTimeout(b._t);delete b.dataset.c;b.textContent='🗑️';const id=M.cur;M.chats=(M.chats||[]).filter(x=>x.id!=id);const o=M.chats.slice().sort((a,c)=>(c.tm||0)-(a.tm||0))[0];if(o){M.cur=o.id;M.hist=o.h.slice()}else{M.cur='c'+Date.now();M.hist=[]}save();pintar();ind('chat apagado')}
 else{b.dataset.c=1;b.textContent='Apagar este chat?';b._t=setTimeout(()=>{delete b.dataset.c;b.textContent='🗑️'},4000)}};
-$('mw').onclick=()=>{const b=$('mw');if(b.dataset.c){delete b.dataset.c;b.textContent='Limpar toda a memória';M.fatos=[];M.padroes=[];M.persona=P0;save();memv();status()}else{b.dataset.c=1;b.textContent='Toque de novo para confirmar'}};
+$('mw').onclick=()=>{const b=$('mw');const cat=($('mcat')&&$('mcat').value)||'geral';if(b.dataset.c){delete b.dataset.c;b.textContent='Limpar categoria';memCats();M.mem[cat]=[];M.fatos=fatosAtivos();save();memv();status()}else{b.dataset.c=1;b.textContent='Confirmar limpar '+cat+'?'}};
 /* microfone: uma frase por vez; usa só o último trecho para não repetir */
 function mstart(){rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.continuous=false;const base=$('q').value?$('q').value.trim()+' ':'';
 rec.onresult=e=>{$('q').value=(base+e.results[e.results.length-1][0].transcript).trim()};
