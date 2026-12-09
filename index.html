@@ -16,9 +16,9 @@
 window.FOXIA_SRV='https://foxia-v4.lucas15mpaula.workers.dev';
 /* Mesmo valor do segredo ACCESS_TOKEN na Cloudflare */
 /* Cole abaixo o MESMO valor do secret ACCESS_TOKEN do Cloudflare Worker */
-window.FOXIA_TOKEN='25RdbnrwRFseGgumuG61R7U0RWdiN8PGH94DqD3xxWLXq';
+window.FOXIA_TOKEN='COLE_SEU_ACCESS_TOKEN_AQUI';
 /* Voice ID do ElevenLabs (NÃO é a API key sk_...) */
-window.FOXIA_VOICE_ID='v7LGMCLy1nCzzwfLLm7g';
+window.FOXIA_VOICE_ID='COLE_SEU_VOICE_ID_AQUI';
 window.FOXIA_USE_ELEVEN=true;
 function foxiaIcon(n){try{return new URL(n||'icon-192.png',location.href).href}catch(e){return n||'icon-192.png'}}
 
@@ -77,6 +77,8 @@ h1{margin:0;font-size:18px;letter-spacing:3px;background:linear-gradient(90deg,v
 .m{padding-bottom:4px}
 .m .msg-meta{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:4px}
 .m.k .msg-meta{justify-content:flex-start}
+.nt.webst{display:block;font-size:12px;opacity:.75;margin:4px 0;color:#9ec1ff}
+.nt{display:block;font-size:12px;opacity:.8;margin-top:6px}
 
 .bar,.row{display:flex;gap:6px;padding:6px 10px;align-items:center;flex-wrap:wrap}
 select,input,button{background:var(--pn);color:var(--fg);border:1px solid var(--ln);border-radius:10px;padding:8px;font:inherit}
@@ -157,7 +159,7 @@ label{font-size:13px;display:flex;align-items:center;gap:4px}
 <div id="kp" hidden><h2>Servidor e IAs</h2><p class="fl">Token e servidor já estão no código. Aqui você só mexe se quiser chaves extras neste aparelho.</p><details><summary class="fl" style="cursor:pointer">Avançado: chaves minhas neste aparelho</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><input id="ck" type="password" placeholder="Chave do Claude (Anthropic)"><input id="ok" type="password" placeholder="Chave do ChatGPT (OpenAI)"><input id="gk" type="password" placeholder="Chave(s) Gemini — várias separadas por vírgula"><input id="qk" type="password" placeholder="Chave do Groq (gratuita)"><input id="tk" type="password" placeholder="Chave Together.ai (pago)"><input id="tm" placeholder="Modelo Together"><input id="rk" type="password" placeholder="Chave OpenRouter (tem modelos free)"><input id="rm" placeholder="Modelos de TEXTO OpenRouter (...:free, vários com vírgula)"><p class="fl" style="opacity:.75;font-size:12px">Imagens (texto→imagem): no Worker use a secret <b>OPENROUTER_IMAGE_MODELS</b> com IDs como <code>recraft/recraft-v4.1-flash-v2:free</code> (separados por vírgula). A mesma OPENROUTER_KEY serve.</p><input id="cm" placeholder="Modelo Claude (claude-sonnet-5-5)"><input id="om" placeholder="Modelo ChatGPT (gpt-5-mini)"><input id="qm" placeholder="Modelo Groq (llama-3.3-70b-versatile)"><select id="kpref"><option value="auto">Cérebro: automático</option><option value="c">Claude</option><option value="o">ChatGPT</option><option value="g">Gemini</option><option value="q">Groq</option><option value="t">Together</option><option value="r">OpenRouter</option></select></div></details>
 <input id="svu" type="hidden"><input id="svt" type="hidden"><input id="gm" type="hidden" value="gemini-3.8-flash">
 <div class="row" style="padding:0"><button id="ks">Salvar</button><button id="bkall">Backup completo (1 toque)</button><button id="ki">Importar backup</button><button id="kc" class="x" aria-label="Fechar">✕</button></div><input type="file" id="kf" hidden accept=".json"></div>
-<div id="mp" hidden><h2>Memória</h2><p class="fl">Separe por tipo. Diga “esquece X” no chat para apagar. Temporários somem em ~7 dias.</p>
+<div id="mp" hidden><h2>Memória</h2><p class="fl">A FOXIA classifica sozinha (pessoal, treino, estudo, geral). Aqui você só consulta ou apaga. Diga “esquece X” no chat.</p>
 <label class="fl">Categoria</label>
 <select id="mcat"><option value="pessoal">Pessoal</option><option value="treino">Treino</option><option value="estudo">Estudo</option><option value="geral">Geral</option></select>
 <div class="fl">Fatos desta categoria</div><div id="ml"></div>
@@ -171,7 +173,8 @@ label{font-size:13px;display:flex;align-items:center;gap:4px}
 <div id="offb" class="bar" style="display:none;background:#3a2008;border-top:1px solid #a65;font-size:13px">📡 Sem internet — você pode ler chats e memória; respostas da IA voltam com a rede.</div>
 <div id="gp" hidden><h2>Configurações</h2>
 <button id="pb">Perfil</button><button id="mv">Memória: o que ela sabe</button><button id="kb">IAs e chaves</button>
-<span class="fl">Modo da FOXIA</span><select id="mode" aria-label="Modo da FOXIA"><option value="auto" selected>Automático</option><option value="simples">Simples</option><option value="padrao">Padrão</option><option value="expert">Expert</option><option value="treino">💪 Treino</option><option value="estudo">📚 Estudo</option><option value="pessoal">🏠 Pessoal</option></select>
+<span class="fl">Profundidade (opcional)</span><select id="mode" aria-label="Profundidade"><option value="auto" selected>Automática</option><option value="simples">Resposta curta</option><option value="padrao">Normal</option><option value="expert">Mais detalhada</option></select>
+<p class="fl" style="opacity:.7;font-size:12px;margin:4px 0 0">Treino, estudo e pessoal a FOXIA detecta sozinha pelo que você escreve.</p>
 <span class="fl">Mensagens próprias</span><select id="auto" aria-label="Mensagens próprias"><option value="0">Desligadas</option><option value="6">Ocasional</option><option value="2">Frequente</option></select>
 <span class="fl">Voz da IA</span><select id="vz"><option value="">Voz do celular (grátis)</option><option value="eleven">ElevenLabs (mais natural)</option></select><select id="vzc"><option value="">Voz do celular: automática</option></select><input id="vid" type="hidden">
 <label class="fl" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="tts">Ler as respostas em voz alta automaticamente</label>
@@ -718,14 +721,39 @@ treino:['default','MODO TREINO: foque em exercícios, séries, carga, técnica, 
 estudo:['complex','MODO ESTUDO: aprofunde o tema como material de estudo. Use seções com títulos, explicações com exemplos, analogias, resumo final e perguntas para fixar. Se pedir PDF/apostila, entregue conteúdo denso. Priorize clareza didática e precisão.'],
 pessoal:['default','MODO PESSOAL: tom próximo e prático para rotina, organização, decisões do dia a dia e preferências do usuário. Use a memória pessoal quando houver. Seja direto e útil, sem formalidade excessiva.'],
 };
-function escolher(q){const m=$('mode').value;if(m!='auto')return m;
-if(typeof pedidoLongo==='function'&&pedidoLongo(q))return 'expert';
-const n=q.split(/\s+/).filter(Boolean).length;
-const rico=/pdf|arquivo|documento|relat[oó]rio|resumo completo|trabalho|explica|como funciona|lista|doen[cç]a|hist[oó]ria|detalh|completo|gerar|crie|monte|escreva/i.test(q);
-if(/profund|detalh|analis|expert|completo|compare|pesquise|explique melhor/i.test(q)||n>40||rico)return n>25||/expert|profund|completo/i.test(q)?'expert':'padrao';
-if(n<=8&&!/https?:\/\//.test(q)&&!/agenda|e-?mail|arquivo|pdf|imagem|foto|gera|cri[ea]|escreva|liste/i.test(q))return 'simples';
-return 'padrao'}
-
+function detectarEspecialidade(q){
+  const s=String(q||'');
+  if(/\b(treino|treinar|academia|supino|agachamento|s[eé]ries?|repeti[cç][oõ]es|hipertrofia|muscula[cç]|exerc[ií]cio|peito|costas|perna|gl[uú]teo|b[ií]ceps|tr[ií]ceps|ombro|cardio|whey|leg press|remada|puxada|stiff|hip thrust|deltoide|panturrilha|crossfit)\b/i.test(s))return 'treino';
+  if(/\b(estud(ar|o|ando)?|prova|prova|vestibular|enem|ifmg|apostila|mat[eé]ria|trabalho escolar|redação|redacao|monografia|resumo da|explique (o|a|sobre)|aprender (sobre|o)|hist[oó]ria d|biologia|qu[ií]mica|f[ií]sica|matem[aá]tica|geografia|filosofia|sociologia)\b/i.test(s))return 'estudo';
+  if(/\b(minha rotina|meu dia|me lembra|namorad[oa]|fam[ií]lia|pessoal|como (eu )?estou|meu humor|minha meta|meu objetivo pessoal)\b/i.test(s))return 'pessoal';
+  return null;
+}
+function escolher(q){
+  const esp=detectarEspecialidade(q);
+  if(esp)return esp;
+  const m=$('mode')&&$('mode').value;if(m&&m!='auto')return m;
+  const n=q.trim().split(/\s+/).length;
+  const rico=/pdf|arquivo|docx|xlsx|planilha|relat[oó]rio|monografia|trabalho|redação|redacao|ensaio|artigo|apostila|capítulo|capitulo|livro|resuma|resumo completo|explique detalhad|an[aá]lise completa|compare|diferenças|diferencas|hist[oó]ria d|segunda guerra|guerra fria|revolu[cç]/i.test(q);
+  if(/profund|detalh|analis|expert|completo|compare|pesquise|explique melhor/i.test(q)||n>40||rico)return n>25||/expert|profund|completo/i.test(q)?'expert':'padrao';
+  if(n<=8&&!/https?:\/\//.test(q)&&!/agenda|e-?mail|arquivo|pdf|imagem|foto|gera|cri[ea]|escreva|liste/i.test(q))return 'simples';
+  return 'padrao';
+}
+function classificarFato(f){
+  const s=String(f||'');
+  if(/treino|academia|exerc|s[eé]rie|muscul|peso|carga|supino|agacha/i.test(s))return 'treino';
+  if(/estud|prova|escola|curso|mat[eé]ria|vestibular|enem|ifmg|nota|aula/i.test(s))return 'estudo';
+  if(/nome|idade|mor[oa]|fam[ií]lia|namorad|amigo|trabalho|emprego|gosto|prefiro|odeio|rotina|mora em|meu nome/i.test(s))return 'pessoal';
+  return 'geral';
+}
+function adicionarFato(f,cat){
+  f=String(f||'').trim();if(!f)return;
+  memCats();
+  const c=cat||classificarFato(f);
+  if(!M.mem[c])M.mem[c]=[];
+  if(M.mem[c].includes(f))return;
+  M.mem[c]=[...M.mem[c],f].slice(-40);
+  M.fatos=fatosAtivos();
+}
 /* Memória semântica: embedding + rerank via OpenRouter */
 async function orFetch(path, body){
   const S=SRVC(); if(!S)throw new Error('sem worker');
@@ -837,7 +865,7 @@ busy=true;try{await window.srvInit()}catch(e){}window.FOXIA_LONG=pedidoLongo(q);
 let _dec={};
 try{_dec=await decidirRota(q)}catch(e){_dec={}}
 let _modo=window.FOXIA_LONG?'expert':(_dec.tier||escolher(q));
-if($('mode')&&$('mode').value&&$('mode').value!='auto')_modo=$('mode').value;
+if($('mode')&&$('mode').value&&$('mode').value!='auto'&&!detectarEspecialidade(q))_modo=$('mode').value;
 const [tier,ins]=MODOS[_modo]||MODOS.padrao;
 if(_dec.ensemble===true)localStorage.setItem('foxia_ensemble_once','1');
 if(_dec.ensemble===false)localStorage.setItem('foxia_ensemble_once','0');
@@ -1482,6 +1510,12 @@ async function lerPDF(f){
 
 /* arquivos gerados */
 const ARQ=` Se o usuário pedir um arquivo (txt, md, csv, html, json, código, pdf, docx ou xlsx) — mesmo com prompt curto do tipo "gere um PDF sobre X" — entregue-o UMA vez no formato <<<ARQUIVO nome.ext>>> conteúdo completo <<<FIM>>> e diga em uma frase o que gerou.
+REGRAS DO CONTEÚDO DO ARQUIVO:
+- Use Markdown limpo: # ## ### títulos, **negrito**, listas com - , tabelas com | colunas |.
+- NUNCA escreva barras invertidas antes de asteriscos (proibido: \*\*). Use **texto** normal.
+- NÃO use HTML. NÃO invente códigos estranhos.
+- Para .docx/.pdf: estrutura clara com títulos e seções; tabelas reais em Markdown.
+- Conteúdo completo na primeira resposta, sem "Gerei um..." incompleto.
 
 REGRAS PARA PDF / MATERIAL DE ESTUDO / DOCUMENTO LONGO (obrigatório):
 - NÃO faça resumo curto nem só tópicos. O conteúdo deve ser SUBSTANCIAL, no nível de um material didático completo.
@@ -1590,7 +1624,7 @@ busy=true;try{await window.srvInit()}catch(e){}window.FOXIA_LONG=pedidoLongo(q);
 let _dec={};
 try{_dec=await decidirRota(q)}catch(e){_dec={}}
 let _modo=window.FOXIA_LONG?'expert':(_dec.tier||escolher(q));
-if($('mode')&&$('mode').value&&$('mode').value!='auto')_modo=$('mode').value;
+if($('mode')&&$('mode').value&&$('mode').value!='auto'&&!detectarEspecialidade(q))_modo=$('mode').value;
 const [tier,ins]=MODOS[_modo]||MODOS.padrao;
 if(_dec.ensemble===true)localStorage.setItem('foxia_ensemble_once','1');
 if(_dec.ensemble===false)localStorage.setItem('foxia_ensemble_once','0');
@@ -1637,19 +1671,23 @@ const o={modelTier:tier,cache:false,web:true,onText:t=>{setMsgEl(out,limpa(t.tex
 if(imgs.length){const L=await s.limits();if(L&&L.images)o.images=imgs;else ca+='\n(O usuário anexou fotos, mas a visão não está disponível aqui.)'}
 const r=await agente(s,await ctxComMemoria(q)+ins+' '+(SK[$('sk').value]||'')+PES(q)+ARQ+instrucaoArquivo(q)+ACAO()+'\n\nConversa:\n'+hist(10)+ca+'\nUsuário: '+q,'\nFOXIA:',o,out);
 const lt=limpa(r.text);setMsgEl(out,lt);out.dataset.t=lt;fx(out,r.text);cartoes(out,r.text);imagens(out,r.text);try{acoes(out,(M.hist||[]).length,'k')}catch(e){}if(r.usos&&r.usos.length){const nt=document.createElement('div');nt.className='nt';nt.textContent='🔧 Usei: '+r.usos.join(' · ');out.append(nt)}
-M.hist.push({r:'u',t:q+(a.length?' [anexos: '+a.map(x=>x.n).join(', ')+']':''),ts:Date.now()},{r:'k',t:lt,ts:Date.now()});M.hist=M.hist.slice(-60);M.n++;if(document.hidden)notificar('F.O.X.I.A',String(lt).replace(/\s+/g,' ').slice(0,120),'foxia-reply');if(/lembr|guard[ae]|anot[ae]|memoriz/i.test(q)){const f='Pedido do usuário para lembrar: '+q.slice(0,200);if(!M.fatos.includes(f))M.fatos.push(f);M.fatos=M.fatos.slice(-40)}save();falar(lt);formar(lt);out.dataset.t=lt;document.querySelectorAll('.ac button[title="Refazer"]').forEach(x=>x.remove());{const n=M.hist.length;acoes(out,n-1,'k');const pv=out.previousElementSibling;if(pv&&pv.classList.contains('u'))acoes(pv,n-2,'u')}
+M.hist.push({r:'u',t:q+(a.length?' [anexos: '+a.map(x=>x.n).join(', ')+']':''),ts:Date.now()},{r:'k',t:lt,ts:Date.now()});M.hist=M.hist.slice(-60);M.n++;if(document.hidden)notificar('F.O.X.I.A',String(lt).replace(/\s+/g,' ').slice(0,120),'foxia-reply');if(/lembr|guard[ae]|anot[ae]|memoriz/i.test(q)){adicionarFato(q.slice(0,200))}save();falar(lt);formar(lt);out.dataset.t=lt;document.querySelectorAll('.ac button[title="Refazer"]').forEach(x=>x.remove());{const n=M.hist.length;acoes(out,n-1,'k');const pv=out.previousElementSibling;if(pv&&pv.classList.contains('u'))acoes(pv,n-2,'u')}
 aprender();
 if(/https?:\/\//.test(q)||escolher(q)=='expert')pedir(out,q)}
 catch(e){const msg=String(e&&e.message||e||'');const friendly=msgErroRede(msg);try{const body=out.querySelector('.md-body')||out;setMsgEl(out,friendly);out.dataset.t=friendly}catch(x){out.textContent=friendly}botaoRegenerar(out,q);try{/* garante usuário no hist se ainda não entrou */const last=M.hist[M.hist.length-1];if(!last||last.r!='u'||String(last.t)!==String(q)){M.hist.push({r:'u',t:q,ts:Date.now()});M.hist=M.hist.slice(-60);save()}}catch(x){}}
 document.body.classList.remove('think');busy=false;if(localStorage.getItem('foxia_wake')==='1')setTimeout(()=>{try{wakeStart()}catch(e){}},600)}
 function outras(){const r=[];(M.chats||[]).filter(c=>c.id!=M.cur).sort((a,b)=>(b.tm||0)-(a.tm||0)).slice(0,4).forEach(c=>c.h.filter(m=>m.r=='u').slice(-3).forEach(m=>r.push(String(m.t).slice(0,160))));return r.length?r.join(' | '):'nenhum'}
 async function aprender(){try{const s=await window.claude?.use('sample');if(!s)return;
-const r=await s('Você mantém a memória de longo prazo de uma IA sobre o usuário. Fatos já conhecidos: '+JSON.stringify(M.fatos)+'\nConversa recente:\n'+hist(6)+'\nListe SOMENTE o que for novo e duradouro sobre o usuário e ainda não estiver nos fatos conhecidos (nome, idade, gostos, objetivos, rotina, pessoas importantes, preferências). Se o usuário pedir para lembrar, guardar ou anotar algo (um código, uma data, um nome), inclua isso exatamente como um fato. Responda SOMENTE um objeto JSON, sem texto extra: {"novos":["fato curto"],"padroes":["hábito ou interesse recorrente"],"persona":"2 frases sobre a personalidade que a IA deve ter com este usuário, ou vazio se nada mudou"}. Use listas vazias se não houver nada novo.',{cache:false,modelTier:'quick'});
+const r=await s('Você classifica memórias de longo prazo. Fatos já conhecidos: '+JSON.stringify(fatosAtivos())+'\nConversa recente:\n'+hist(6)+'\nListe SOMENTE fatos NOVOS e duradouros sobre o usuário. Classifique cada um: pessoal (nome, família, rotina), treino (academia, exercícios), estudo (escola, provas, matérias) ou geral.\nResponda SOMENTE JSON: {"novos":[{"f":"fato curto","c":"pessoal|treino|estudo|geral"}],"padroes":["hábito"],"persona":"2 frases ou vazio"}. Listas vazias se nada novo.',{cache:false,modelTier:'quick'});
 const j=JSON.parse(r.text.match(/\{[\s\S]*\}/)[0]);
-const nv=(Array.isArray(j.novos)?j.novos:[]).map(x=>String(x).trim()).filter(x=>x&&!M.fatos.includes(x));
+let n=0;
+(Array.isArray(j.novos)?j.novos:[]).forEach(x=>{
+  const f=typeof x==='string'?x:(x&&x.f); const c=(x&&x.c)||null;
+  if(f&&!fatosAtivos().includes(String(f))){adicionarFato(String(f).trim(),c);n++}
+});
 const pd=(Array.isArray(j.padroes)?j.padroes:[]).map(x=>String(x).trim()).filter(x=>x&&!M.padroes.includes(x));
-M.fatos=[...M.fatos,...nv].slice(-40);M.padroes=[...M.padroes,...pd].slice(-12);if(j.persona&&String(j.persona).trim())M.persona=String(j.persona).trim();
-save();ind(nv.length?'memória: +'+nv.length+' novo(s)':'memória atualizada')}catch(e){ind('falha ao aprender: '+(e&&e.code||'erro'))}}
+M.padroes=[...M.padroes,...pd].slice(-12);if(j.persona&&String(j.persona).trim())M.persona=String(j.persona).trim();
+save();ind(n?'memória: +'+n+' fato(s) classificado(s)':'memória atualizada')}catch(e){ind('falha ao aprender: '+(e&&e.code||'erro'))}}
 setTimeout(carregarPesq,2500);
 pintar();
 </script>
@@ -1776,6 +1814,9 @@ function acoes(d,i,r){
       resp(pedido);
     });
     mk('↻','Refazer',()=>{if(i==M.hist.length-1)refazer();else{const m=M.hist[i];const u=M.hist[i-1];if(!u||u.r!='u')return;if(busy)return;M.hist=M.hist.slice(0,i-1);save();pintar();add('u',u.t,u.ts);resp(SEMANEXO(u.t))}});
+    mk('👍','Gostei',()=>{M.treino=M.treino||[];M.treino.push({q:(M.hist[i-1]&&M.hist[i-1].t)||'',a:texto(),v:1,ts:Date.now()});M.treino=M.treino.slice(-80);save();ind('feedback salvo: gostei')});
+    mk('👎','Não gostei',()=>{M.treino=M.treino||[];M.treino.push({q:(M.hist[i-1]&&M.hist[i-1].t)||'',a:texto(),v:0,ts:Date.now()});M.treino=M.treino.slice(-80);save();ind('feedback salvo: não gostei')});
+
   }
   d.append(a);
 }
@@ -1914,8 +1955,17 @@ async function webAuto(q,out){
   const eco=localStorage.getItem('foxia_eco')=='1'||($('eco')&&$('eco').checked);
   if(curto && modo!=='expert' && !/https?:\/\//.test(q)) return '';
   if(eco && modo!=='expert' && !/pesquis|busca|google|notícia|noticia|preço|preco|hoje|agora|atual/i.test(q) && !/https?:\/\//.test(q)) return '';
-  out.append(document.createTextNode(' 🌐 pesquisando na web…'));
+  let st=null;
+  try{
+    st=document.createElement('div');
+    st.className='nt webst';
+    st.textContent='🌐 pesquisando na web…';
+    /* antes do horário, não depois */
+    const meta=out.querySelector('.msg-meta');
+    if(meta)out.insertBefore(st, meta); else out.appendChild(st);
+  }catch(e){}
   const r=await buscaRobusta(c);
+  try{if(st)st.remove()}catch(e){}
   return r?'\n[Resultados da pesquisa na web para: '+c+']\n'+r.slice(0,eco?2500:5000)+'\n[Fim dos resultados da web]\n':'\n[A pesquisa na web falhou agora: todas as fontes estavam bloqueadas ou fora do ar. Avise o usuário disso na resposta.]\n';
 }
 async function exec(t){try{switch(t.n){case 'LER':return await lerSite(t.a);case 'BUSCAR':return await buscaWeb(t.a);case 'AGENDA':return await listarAgenda(t.a);case 'EMAILS':return await listarEmails(t.a);case 'EMAIL':return await lerEmail(t.a);case 'RASCUNHOS':return await listarRascunhos();case 'RASCUNHO':return await lerRascunho(t.a)}}catch(e){return 'Erro: '+e.message}return 'Ferramenta desconhecida.'}
@@ -1981,9 +2031,101 @@ cen.push(Uint8Array.from([0x50,0x4b,1,2,20,0,20,0,0,0,0,0,0,0,0,0,...u32(c),...u
 const cd=cen.reduce((a,b)=>a+b.length,0);return new Blob([...parts,...cen,Uint8Array.from([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cd),...u32(off),0,0])],{type:tipo})}
 const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-function docxBlob(txt){const E=new TextEncoder();const ps=txt.split('\n').map(l=>{const m=/^(#{1,3})\s+(.*)/.exec(l);let s=l,rp='';if(m){s=m[2];rp='<w:rPr><w:b/><w:sz w:val="'+[0,36,30,26][m[1].length]+'"/></w:rPr>'}else s=s.replace(/^\s*[-*]\s+/,'• ');return'<w:p><w:r>'+rp+'<w:t xml:space="preserve">'+xe(s)+'</w:t></w:r></w:p>'}).join('');
-const f=[['[Content_Types].xml',XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],['_rels/.rels',XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],['word/document.xml',XH+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+ps+'</w:body></w:document>']];
-return zipar(f.map(([n,d])=>({n,d:E.encode(d)})),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+function limpaMdArquivo(txt){
+  return String(txt||'')
+    .replace(/\r\n/g,'\n').replace(/\r/g,'\n')
+    .replace(/\\([\\`*_{}[\]()#+\-.!|>])/g,'$1')
+    .replace(/\*\*\*/g,'**')
+    .replace(/[ \t]+\n/g,'\n')
+    .trim();
+}
+function docxRuns(s){
+  s=String(s||'');
+  const runs=[];
+  const re=/\*\*(.+?)\*\*|__(.+?)__|\*(.+?)\*|_(.+?)_|`(.+?)`/g;
+  let last=0,m;
+  while((m=re.exec(s))){
+    if(m.index>last)runs.push({t:s.slice(last,m.index),b:false,i:false,code:false});
+    if(m[1]!=null||m[2]!=null)runs.push({t:m[1]||m[2],b:true,i:false,code:false});
+    else if(m[3]!=null||m[4]!=null)runs.push({t:m[3]||m[4],b:false,i:true,code:false});
+    else runs.push({t:m[5]||'',b:false,i:false,code:true});
+    last=m.index+m[0].length;
+  }
+  if(last<s.length)runs.push({t:s.slice(last),b:false,i:false,code:false});
+  if(!runs.length)runs.push({t:s,b:false,i:false,code:false});
+  return runs.map(r=>{
+    let rp='';
+    if(r.b)rp+='<w:b/>';
+    if(r.i)rp+='<w:i/>';
+    if(r.code)rp+='<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:sz w:val="20"/>';
+    return '<w:r>'+(rp?'<w:rPr>'+rp+'</w:rPr>':'')+'<w:t xml:space="preserve">'+xe(r.t)+'</w:t></w:r>';
+  }).join('');
+}
+function isTableSep(line){
+  return /^\s*\|?[\s:\-|]+\|[\s:\-|]+\|?\s*$/.test(String(line||''));
+}
+function parseTableLines(lines,start){
+  const rows=[];
+  let i=start;
+  while(i<lines.length){
+    const L=lines[i];
+    if(!L.includes('|')&&!isTableSep(L))break;
+    if(isTableSep(L)){i++;continue}
+    const cells=L.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(c=>c.trim());
+    if(cells.length)rows.push(cells);
+    i++;
+  }
+  return {rows,next:i};
+}
+function docxTable(rows){
+  if(!rows.length)return '';
+  const cols=Math.max(...rows.map(r=>r.length));
+  const body=rows.map((r,ri)=>{
+    const cells=[];
+    for(let c=0;c<cols;c++){
+      const val=r[c]!=null?r[c]:'';
+      const bold=ri===0?'<w:b/>':'';
+      cells.push('<w:tc><w:tcPr><w:tcW w:w="'+Math.floor(9000/cols)+'" w:type="dxa"/></w:tcPr><w:p><w:r>'+(bold?'<w:rPr>'+bold+'</w:rPr>':'')+'<w:t xml:space="preserve">'+xe(val.replace(/\*\*/g,''))+'</w:t></w:r></w:p></w:tc>');
+    }
+    return '<w:tr>'+cells.join('')+'</w:tr>';
+  }).join('');
+  return '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:top w:val="single" w:sz="4" w:color="999999"/><w:left w:val="single" w:sz="4" w:color="999999"/><w:bottom w:val="single" w:sz="4" w:color="999999"/><w:right w:val="single" w:sz="4" w:color="999999"/><w:insideH w:val="single" w:sz="4" w:color="CCCCCC"/><w:insideV w:val="single" w:sz="4" w:color="CCCCCC"/></w:tblBorders></w:tblPr>'+body+'</w:tbl>';
+}
+function docxBlob(txt){
+  const E=new TextEncoder();
+  txt=limpaMdArquivo(txt);
+  const lines=txt.split('\n');
+  const parts=[];
+  let i=0;
+  while(i<lines.length){
+    const raw=lines[i];
+    const tline=raw.trim();
+    if(!tline){parts.push('<w:p/>');i++;continue}
+    if(/^---+$/.test(tline)||/^\*\*\*+$/.test(tline)){parts.push('<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:color="CCCCCC"/></w:pBdr></w:pPr></w:p>');i++;continue}
+    if(tline.includes('|')&&(isTableSep(lines[i+1]||'')||(lines[i+1]||'').includes('|'))){
+      const tb=parseTableLines(lines,i);
+      if(tb.rows.length){parts.push(docxTable(tb.rows));i=tb.next;continue}
+    }
+    const hm=/^(#{1,4})\s+(.*)$/.exec(tline);
+    if(hm){
+      const sz=[0,36,30,26,24][hm[1].length]||24;
+      parts.push('<w:p><w:pPr><w:spacing w:before="200" w:after="120"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="'+sz+'"/></w:rPr><w:t xml:space="preserve">'+xe(hm[2].replace(/\*\*/g,''))+'</w:t></w:r></w:p>');
+      i++;continue;
+    }
+    let s=tline;
+    if(/^\s*[-*•]\s+/.test(raw))s='• '+s.replace(/^\s*[-*•]\s+/,'');
+    else if(/^\s*\d+[.)]\s+/.test(raw))s=s.replace(/^\s*(\d+[.)])\s+/,'$1 ');
+    parts.push('<w:p><w:pPr><w:spacing w:after="80"/></w:pPr>'+docxRuns(s)+'</w:p>');
+    i++;
+  }
+  const ps=parts.join('');
+  const f=[
+    ['[Content_Types].xml',XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels',XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml',XH+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+ps+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>']
+  ];
+  return zipar(f.map(([n,d])=>({n,d:E.encode(d)})),'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+}
 function xlsxBlob(txt){const E=new TextEncoder();const rows=txt.split('\n').filter(l=>l.trim()).map(l=>{const d=l.includes(';')?';':',',c=[];let cur='',q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==d&&!q){c.push(cur);cur=''}else cur+=ch}c.push(cur);return c.map(x=>x.trim())});
 const col=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
 const sd=rows.map((r,y)=>'<row r="'+(y+1)+'">'+r.map((v,x)=>{const ref=col(x)+(y+1),n=v.replace(',','.');return v!==''&&isFinite(n)?'<c r="'+ref+'"><v>'+n+'</v></c>':'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>'}).join('')+'</row>').join('');
@@ -2006,7 +2148,7 @@ o[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+pgs.length+' >>';
 let s='%PDF-1.4\n';const off=[];o.forEach((b,i)=>{off.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});const x=s.length;
 s+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n'+off.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(o.length+1)+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';
 return new Blob([Uint8Array.from(s,c=>c.charCodeAt(0)&255)],{type:'application/pdf'})}
-const gerar=(n,c)=>/\.pdf$/i.test(n)?pdfBlob(c.replace(/\*\*(.*?)\*\*/g,'$1')):/\.docx$/i.test(n)?docxBlob(c):/\.xlsx$/i.test(n)?xlsxBlob(c):c;
+const gerar=(n,c)=>{c=limpaMdArquivo(c);return /\.pdf$/i.test(n)?pdfBlob(c.replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s+/gm,'')):/\.docx$/i.test(n)?docxBlob(c):/\.xlsx$/i.test(n)?xlsxBlob(c):c};
 /* imagens: tenta Cloudflare Workers AI; se falhar, usa Pollinations (grátis, sem chave) */
 async function imagens(el,t){
   const re=/<<<IMAGEM\s+([^>]+?)\s*>>>/g;const m=re.exec(t);if(!m)return;
