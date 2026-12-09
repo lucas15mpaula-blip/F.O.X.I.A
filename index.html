@@ -1511,11 +1511,14 @@ async function lerPDF(f){
 /* arquivos gerados */
 const ARQ=` Se o usuário pedir um arquivo (txt, md, csv, html, json, código, pdf, docx ou xlsx) — mesmo com prompt curto do tipo "gere um PDF sobre X" — entregue-o UMA vez no formato <<<ARQUIVO nome.ext>>> conteúdo completo <<<FIM>>> e diga em uma frase o que gerou.
 REGRAS DO CONTEÚDO DO ARQUIVO:
-- Use Markdown limpo: # ## ### títulos, **negrito**, listas com - , tabelas com | colunas |.
-- NUNCA escreva barras invertidas antes de asteriscos (proibido: \*\*). Use **texto** normal.
-- NÃO use HTML. NÃO invente códigos estranhos.
-- Para .docx/.pdf: estrutura clara com títulos e seções; tabelas reais em Markdown.
-- Conteúdo completo na primeira resposta, sem "Gerei um..." incompleto.
+- Use Markdown limpo: # título principal, ## seções, ### subseções, **negrito**, listas com -, tabelas com | colunas |.
+- NUNCA use barras invertidas antes de asteriscos (proibido \*\*). Escreva **texto** normal.
+- NÃO use HTML. NÃO deixe o texto pela metade.
+- Estrutura profissional: introdução curta → visão geral em tabela → seções detalhadas → rotina prática → ferramentas → avaliação → conclusão.
+- Tabelas: sempre com cabeçalho na primeira linha e separador |---|---|.
+- Seja concreto: horários reais, metas numéricas, ferramentas específicas, critérios de avaliação.
+- Evite enrolação e listas genéricas demais; prefira o que a pessoa consegue fazer amanhã.
+- Conteúdo COMPLETO na primeira resposta (documento fechado, não "continuação depois").
 
 REGRAS PARA PDF / MATERIAL DE ESTUDO / DOCUMENTO LONGO (obrigatório):
 - NÃO faça resumo curto nem só tópicos. O conteúdo deve ser SUBSTANCIAL, no nível de um material didático completo.
@@ -2084,8 +2087,10 @@ function docxTable(rows){
     const cells=[];
     for(let c=0;c<cols;c++){
       const val=r[c]!=null?r[c]:'';
-      const bold=ri===0?'<w:b/>':'';
-      cells.push('<w:tc><w:tcPr><w:tcW w:w="'+Math.floor(9000/cols)+'" w:type="dxa"/></w:tcPr><w:p><w:r>'+(bold?'<w:rPr>'+bold+'</w:rPr>':'')+'<w:t xml:space="preserve">'+xe(val.replace(/\*\*/g,''))+'</w:t></w:r></w:p></w:tc>');
+      const isH=ri===0;
+      const shd=isH?'<w:shd w:val="clear" w:color="auto" w:fill="1F4E79"/>':'';
+      const bold=isH?'<w:b/><w:color w:val="FFFFFF"/>':'';
+      cells.push('<w:tc><w:tcPr><w:tcW w:w="'+Math.floor(9000/cols)+'" w:type="dxa"/>'+shd+'</w:tcPr><w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr><w:r><w:rPr>'+bold+'<w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">'+xe(String(val).replace(/\*\*/g,''))+'</w:t></w:r></w:p></w:tc>');
     }
     return '<w:tr>'+cells.join('')+'</w:tr>';
   }).join('');
@@ -2109,7 +2114,8 @@ function docxBlob(txt){
     const hm=/^(#{1,4})\s+(.*)$/.exec(tline);
     if(hm){
       const sz=[0,36,30,26,24][hm[1].length]||24;
-      parts.push('<w:p><w:pPr><w:spacing w:before="200" w:after="120"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="'+sz+'"/></w:rPr><w:t xml:space="preserve">'+xe(hm[2].replace(/\*\*/g,''))+'</w:t></w:r></w:p>');
+      const col=hm[1].length===1?'1F4E79':(hm[1].length===2?'2E75B6':'000000');
+      parts.push('<w:p><w:pPr><w:spacing w:before="'+(hm[1].length===1?'360':'200')+'" w:after="120"/>'+(hm[1].length===1?'<w:pBdr><w:bottom w:val="single" w:sz="12" w:color="1F4E79"/></w:pBdr>':'')+'</w:pPr><w:r><w:rPr><w:b/><w:color w:val="'+col+'"/><w:sz w:val="'+sz+'"/></w:rPr><w:t xml:space="preserve">'+xe(hm[2].replace(/\*\*/g,''))+'</w:t></w:r></w:p>');
       i++;continue;
     }
     let s=tline;
